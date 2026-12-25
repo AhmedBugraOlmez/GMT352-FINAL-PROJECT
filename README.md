@@ -62,3 +62,32 @@ This project primarily supports:
 The project aims to provide spatial information that may support urban planning and climate adaptation decisions.
 
 <img width="2328" height="1884" alt="image" src="https://github.com/user-attachments/assets/584f9e3d-9e09-4c68-a2d0-d8fb5ce0cb98" />
+
+
+
+```mermaid
+flowchart TD
+    Analyst[GIS Analyst]
+    Planner[Urban Planner]
+
+    subgraph System [Ankara Urban Heat and Green Space Accessibility System]
+        UC1((View CORINE Data))
+        UC2((Analyze Heat Potential))
+        UC3((View Green Spaces))
+        UC4((Perform 300m Proximity Analysis))
+        UC5((Execute Spatial Queries))
+        UC6((View Analysis Results))
+    end
+
+    Analyst --> UC1
+    Analyst --> UC2
+    Analyst --> UC3
+    Analyst --> UC4
+    Analyst --> UC5
+    Analyst --> UC6
+
+    Planner --> UC2
+    Planner --> UC4
+    Planner --> UC6
+```
+
