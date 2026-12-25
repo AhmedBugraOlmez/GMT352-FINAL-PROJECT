@@ -67,17 +67,17 @@ The project aims to provide spatial information that may support urban planning 
 ## Use Case Diagram
 
 ```mermaid
-flowchart TD
-    Analyst[GIS Analyst]
-    Planner[Urban Planner]
+flowchart LR
+    Analyst["GIS Analyst"]
+    Planner["Urban Planner"]
 
-    subgraph System [Ankara Urban Heat and Green Space Accessibility System]
-        UC1((View CORINE Data))
-        UC2((Analyze Heat Potential))
-        UC3((View Green Spaces))
-        UC4((Perform 300m Proximity Analysis))
-        UC5((Execute Spatial Queries))
-        UC6((View Analysis Results))
+    subgraph System["Ankara Urban Heat and Green Space Analysis System"]
+        UC1(("View Land Cover Data"))
+        UC2(("Analyze Heat Potential"))
+        UC3(("View Green Spaces"))
+        UC4(("Analyze 300m Accessibility"))
+        UC5(("View Spatial Analysis Results"))
+        UC6(("Query Spatial Database"))
     end
 
     Analyst --> UC1
@@ -89,14 +89,9 @@ flowchart TD
 
     Planner --> UC2
     Planner --> UC4
-    Planner --> UC6
+    Planner --> UC5
+```
 
-
-
-
-### 2. Sequence Diagram
-
-```markdown
 ## Sequence Diagram
 
 ```mermaid
@@ -108,9 +103,9 @@ sequenceDiagram
 
     Analyst->>QGIS: Request heat potential analysis
     QGIS->>PostGIS: Send spatial SQL query
-    PostGIS->>Data: Retrieve CORINE land cover records
-    Data-->>PostGIS: Return land cover data
-    PostGIS->>PostGIS: Calculate weighted heat potential index
+    PostGIS->>Data: Retrieve land cover records
+    Data-->>PostGIS: Return spatial data
+    PostGIS->>PostGIS: Calculate weighted heat index
     PostGIS-->>QGIS: Return analysis results
     QGIS-->>Analyst: Display heat potential map
 
@@ -120,15 +115,8 @@ sequenceDiagram
     Data-->>PostGIS: Return spatial data
     PostGIS-->>QGIS: Return accessibility results
     QGIS-->>Analyst: Display accessibility map
+```
 
-
-
-
-
-    
-### 3. Class Diagram
-
-```markdown
 ## Class Diagram
 
 ```mermaid
@@ -185,3 +173,4 @@ classDiagram
     Neighborhood "1" --> "*" Heat_Assessment
     Neighborhood "1" --> "*" Accessibility_Analysis
     Green_Space "0..1" --> "*" Accessibility_Analysis
+```
