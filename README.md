@@ -64,6 +64,7 @@ The project aims to provide spatial information that may support urban planning 
 <img width="2328" height="1884" alt="image" src="https://github.com/user-attachments/assets/584f9e3d-9e09-4c68-a2d0-d8fb5ce0cb98" />
 
 
+## Use Case Diagram
 
 ```mermaid
 flowchart TD
@@ -89,5 +90,98 @@ flowchart TD
     Planner --> UC2
     Planner --> UC4
     Planner --> UC6
-```
 
+
+
+
+### 2. Sequence Diagram
+
+```markdown
+## Sequence Diagram
+
+```mermaid
+sequenceDiagram
+    actor Analyst as GIS Analyst
+    participant QGIS
+    participant PostGIS as PostgreSQL/PostGIS
+    participant Data as Spatial Data
+
+    Analyst->>QGIS: Request heat potential analysis
+    QGIS->>PostGIS: Send spatial SQL query
+    PostGIS->>Data: Retrieve CORINE land cover records
+    Data-->>PostGIS: Return land cover data
+    PostGIS->>PostGIS: Calculate weighted heat potential index
+    PostGIS-->>QGIS: Return analysis results
+    QGIS-->>Analyst: Display heat potential map
+
+    Analyst->>QGIS: Request green space accessibility
+    QGIS->>PostGIS: Query 300m buffer data
+    PostGIS->>Data: Retrieve park and buffer records
+    Data-->>PostGIS: Return spatial data
+    PostGIS-->>QGIS: Return accessibility results
+    QGIS-->>Analyst: Display accessibility map
+
+
+
+
+
+    
+### 3. Class Diagram
+
+```markdown
+## Class Diagram
+
+```mermaid
+classDiagram
+    class Neighborhood {
+        +int neighborhood_id
+        +string name
+        +string district
+        +geometry boundary
+    }
+
+    class Land_Cover_Class {
+        +int class_id
+        +string corine_code
+        +string class_name
+        +int heat_potential_score
+    }
+
+    class Land_Cover {
+        +int land_cover_id
+        +int neighborhood_id
+        +int class_id
+        +double area_ha
+        +geometry geom
+    }
+
+    class Green_Space {
+        +int green_space_id
+        +int neighborhood_id
+        +string name
+        +string green_space_type
+        +geometry geom
+    }
+
+    class Heat_Assessment {
+        +int assessment_id
+        +int neighborhood_id
+        +double heat_potential_index
+        +string risk_category
+        +date assessment_date
+    }
+
+    class Accessibility_Analysis {
+        +int accessibility_id
+        +int neighborhood_id
+        +int green_space_id
+        +double proximity_distance_m
+        +string accessibility_category
+    }
+
+    Neighborhood "1" --> "*" Land_Cover
+    Land_Cover_Class "1" --> "*" Land_Cover
+    Neighborhood "1" --> "*" Green_Space
+    Neighborhood "1" --> "*" Heat_Assessment
+    Neighborhood "1" --> "*" Accessibility_Analysis
+    Green_Space "0..1" --> "*" Accessibility_Analysis
